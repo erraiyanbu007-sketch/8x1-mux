@@ -1,0 +1,61 @@
+Design code
+
+module mux_8to1 (
+    input  wire [7:0] d,    // Data inputs d[0] to d[7]
+    input  wire [2:0] sel,  // 3-bit select line
+    output reg        y     // Output
+);
+
+    always @(*) begin
+        case (sel)
+            3'b000: y = d[0];
+            3'b001: y = d[1];
+            3'b010: y = d[2];
+            3'b011: y = d[3];
+            3'b100: y = d[4];
+            3'b101: y = d[5];
+            3'b110: y = d[6];
+            3'b111: y = d[7];
+            default: y = 1'b0;
+        endcase
+    end
+
+endmodule
+
+
+testbench
+
+
+module tb_mux_8to1;
+
+    reg  [7:0] d;
+    reg  [2:0] sel;
+    wire       y;
+
+    mux_8to1 uut (
+        .d(d),
+        .sel(sel),
+        .y(y)
+    );
+
+    initial begin
+        // Waveform generate panna indha 2 lines mukkiyam
+        $dumpfile("dump.vcd");
+        $dumpvars(0, tb_mux_8to1);
+
+        $display("Time |    d     | sel | y");
+        $display("-----+----------+-----+--");
+        $monitor("%4t | %b | %b | %b", $time, d, sel, y);
+
+        d = 8'b01011010; sel = 3'b011; #10; 
+
+        // Vera select lines test
+        sel = 3'b000; #10; 
+        sel = 3'b001; #10; 
+        sel = 3'b010; #10; 
+        sel = 3'b110; #10; 
+
+        $finish;
+    end
+
+endmodule
